@@ -1,4 +1,19 @@
-radare2 <filename> | flags: -A  
+**fast commands**
+## reverse engineering:  
+GUI: ghidra  
+ROPgadget --binary ./arm_bin --thumb        # ARM Thumb-режим  
+ROPgadget --binary ./file --only "pop|ret"  # x86  
+ROPgadget --binary ./file --only "pop"      # ARM: искать pop {...pc}  
+strings -n 6 <filename> | grep "flag"  
+strings -n 6 <filename> | less  
+strings -n k <filename>, where k - number of output strokes  
+file <filename> | flags: -i  
+readelf <filename> | flags: -h , -a  
+nm <filename>  
+gdb ./filename | flags: -q (after --> disas main)  
+checksec --file=<filename>  
+
+radare2 <filename> | flags: -A   
 r2 -d <filename> (inside r2: aaa -> afl -> pdf @main)  
 binwalk <filename>  
 upx -d binary (unpack)  
@@ -44,7 +59,7 @@ xsstrike -u "url"
 hydra -l admin -P rockyoutxt <target> http-post-form  
 nmap -sV -p- target  
 
-*osint  
+**osint:**    
 GUI: haveibeenpwned, censys , crt.sh - search certificates by domain , shodan(huynya), github dorking  
 
 whois target.com  
@@ -59,7 +74,7 @@ exiftool image.jpg
 exiftool -gps* image.jpg  
 subfinder -d target.com  
 
-*forensics (commands for wireshark in general):  
+**forensics** (commands for wireshark in general): 
 GUI: wireshark  
 
 filters in wireshark:  
