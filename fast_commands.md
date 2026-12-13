@@ -114,6 +114,7 @@ john hash.txt
 john --show hash.txt  
 john --wordlist=rockyou.txt hash.txt  
 
+
 hashcat -m 13600 hash.txt rockyou.txt -- zip (WinZip)  
 
 rar:  
@@ -136,6 +137,8 @@ foremost -t zip -i filename -o output/
 
 **SPECIAL CASES (individuals cases which I met in my ctfs and found pretty useful):**  
 
+---
+
 example: we have a picture with text "nothing". text is white and backgound is black, nothing else. Main idea - there is additional text for flag, but this text is different from background color by several pictures - u cannot notice it by eye by biology.So there I understood exactly which color was in the background , and then fiill out pixels that are the same that my original backround color. As a result, pixels that hide my flag will be different and maybe I can see it. Commands:  
 
 convert <filename> -format "%[pixel:p{5,5}]\n" info:  -- it giving us the color of certain pixel on 5,5 coordinates in format srgb(), for example srgb(24,26,33)  
@@ -149,7 +152,7 @@ convert filename.jpg -equalize out.png -- balance histogram
 
 its actually works with .jpg as well, but not on 100% due to lossy-compressing, these commands show their best with .png  
 
-
+---
 
 
 
